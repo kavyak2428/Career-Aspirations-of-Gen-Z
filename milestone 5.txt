@@ -1,0 +1,156 @@
+
+
+### 1. Gender distribution of respondents from India
+sql
+SELECT gender, COUNT(*) AS total_respondents
+FROM career_aspirations
+WHERE country = 'India'
+GROUP BY gender;
+
+
+### 2. Percentage of respondents from India interested in education abroad and sponsorship
+sql
+SELECT 
+    (COUNT(*) * 100.0 / (SELECT COUNT(*) FROM career_aspirations WHERE country = 'India')) AS percentage_interested
+FROM career_aspirations
+WHERE country = 'India'
+  AND education_abroad IN ('Yes, I will earn and do that', 'No, But if someone could bare the cost I will');
+
+
+### 3. Top 6 influences on career aspirations for respondents in India
+sql
+SELECT influence_factor, COUNT(*) AS influence_count
+FROM career_aspirations
+WHERE country = 'India'
+GROUP BY influence_factor
+ORDER BY influence_count DESC
+LIMIT 6;
+
+
+### 4. Career aspiration influences by gender in India
+sql
+SELECT gender, influence_factor, COUNT(*) AS influence_count
+FROM career_aspirations
+WHERE country = 'India'
+GROUP BY gender, influence_factor
+ORDER BY gender, influence_count DESC;
+
+
+### 5. Percentage of respondents willing to work for a company for at least 3 years
+sql
+SELECT 
+    (COUNT(*) * 100.0 / (SELECT COUNT(*) FROM career_aspirations)) AS percentage_willing_to_stay
+FROM career_aspirations
+WHERE willing_to_stay_3_years = 'Yes';
+
+
+### 6. Number of respondents preferring to work for socially impactful companies
+sql
+SELECT COUNT(*) AS socially_impactful_company_preference
+FROM career_aspirations
+WHERE prefer_social_impact_company = 'Yes';
+
+
+### 7. Preference for socially impactful companies by gender
+sql
+SELECT gender, COUNT(*) AS preference_count
+FROM career_aspirations
+WHERE prefer_social_impact_company = 'Yes'
+GROUP BY gender;
+
+
+### 8. Distribution of minimum expected salary in the first 3 years
+sql
+SELECT expected_salary_first_3_years, COUNT(*) AS salary_count
+FROM career_aspirations
+GROUP BY expected_salary_first_3_years
+ORDER BY expected_salary_first_3_years;
+
+
+### 9. Expected minimum monthly salary in hand
+sql
+SELECT expected_monthly_salary, COUNT(*) AS salary_count
+FROM career_aspirations
+GROUP BY expected_monthly_salary
+ORDER BY expected_monthly_salary;
+
+
+### 10. Percentage of respondents preferring remote working
+sql
+SELECT 
+    (COUNT(*) * 100.0 / (SELECT COUNT(*) FROM career_aspirations)) AS percentage_remote_preference
+FROM career_aspirations
+WHERE remote_work_preference = 'Yes';
+
+
+### 11. Preferred number of daily work hours
+sql
+SELECT work_hours_per_day, COUNT(*) AS hours_count
+FROM career_aspirations
+GROUP BY work_hours_per_day;
+
+
+### 12. Common work frustrations among respondents
+sql
+SELECT work_frustration, COUNT(*) AS frustration_count
+FROM career_aspirations
+GROUP BY work_frustration
+ORDER BY frustration_count DESC;
+
+
+### 13. Need for work-life balance intervention by gender
+sql
+SELECT gender, COUNT(*) AS balance_need
+FROM career_aspirations
+WHERE work_life_balance_need = 'Yes'
+GROUP BY gender;
+
+
+### 14. Number of respondents willing to work under an abusive manager
+sql
+SELECT COUNT(*) AS willing_abusive_manager
+FROM career_aspirations
+WHERE willing_abusive_manager = 'Yes';
+
+
+### 15. Distribution of minimum expected salary after 5 years
+sql
+SELECT expected_salary_after_5_years, COUNT(*) AS salary_count
+FROM career_aspirations
+GROUP BY expected_salary_after_5_years
+ORDER BY expected_salary_after_5_years;
+
+
+### 16. Remote working preferences by gender
+sql
+SELECT gender, COUNT(*) AS remote_preference_count
+FROM career_aspirations
+WHERE remote_work_preference = 'Yes'
+GROUP BY gender;
+
+
+### 17. Top work frustrations for each gender
+sql
+SELECT gender, work_frustration, COUNT(*) AS frustration_count
+FROM career_aspirations
+GROUP BY gender, work_frustration
+ORDER BY frustration_count DESC;
+
+
+### 18. Factors boosting work happiness and productivity for respondents
+sql
+SELECT work_happiness_factors, COUNT(*) AS happiness_count
+FROM career_aspirations
+GROUP BY work_happiness_factors
+ORDER BY happiness_count DESC;
+
+
+### 19. Percentage of respondents needing sponsorship for education abroad
+sql
+SELECT 
+    (COUNT(*) * 100.0 / (SELECT COUNT(*) FROM career_aspirations)) AS percentage_sponsorship
+FROM career_aspirations
+WHERE education_abroad_sponsorship = 'Yes';
+
+
+These queries should address your needs once your data is in a SQL-compatible format. Let me know if you'd like any modifications or further details!
